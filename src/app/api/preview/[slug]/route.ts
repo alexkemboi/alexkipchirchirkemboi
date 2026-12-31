@@ -4,7 +4,7 @@ import { projects } from "@/lib/content";
 import { REVALIDATE_SECONDS, siteSlug } from "@/lib/live-sites";
 
 /*
- * Live screenshot of a project site, e.g. /api/preview/chess254-ikonexsystems-com.
+ * Live screenshot of a project site, e.g. /api/preview/abrahomereality-com.
  * Only slugs from the projects list are accepted, so this is not an open proxy.
  *
  * Capture providers, first configured wins:

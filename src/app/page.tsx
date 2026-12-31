@@ -3,7 +3,6 @@ import Highlights from "@/components/Highlights";
 import About from "@/components/About";
 import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
-import Solutions from "@/components/Solutions";
 import Portfolio from "@/components/Portfolio";
 import Education from "@/components/Education";
 import Articles from "@/components/Articles";
@@ -17,10 +16,9 @@ export default function Page() {
       <About />
       <Experience />
       <Skills />
-      <Solutions />
       <Portfolio />
       <Education />
-      <Articles />
+      <Articles preview />
       <Contact />
     </>
   );

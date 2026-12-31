@@ -1,11 +1,18 @@
 import Image from "next/image";
-import { ArrowDown, Download } from "lucide-react";
+import { ArrowDown, Download, Landmark } from "lucide-react";
 
 import portrait from "@/images/hero-portrait.jpg";
 import { experience, profile } from "@/lib/content";
 import ButtonLink from "./ui/Button";
 
 const delay = (ms: number) => ({ animationDelay: `${ms}ms` });
+
+const heroStats = [
+  { value: "4", label: "Banks, 3 countries" },
+  { value: "8", label: "Live platforms" },
+  { value: "20", label: "Tea factories, plus 2 hospitals" },
+  { value: "15", label: "Engineers led" },
+];
 
 export default function Home() {
   const current = experience.find((e) => e.current);
@@ -14,57 +21,51 @@ export default function Home() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="on-dark relative -mt-[76px] overflow-hidden bg-navy pt-[132px] text-white md:pt-[156px] lg:-mt-[88px] lg:pt-[184px]"
+      className="on-dark relative isolate -mt-[76px] overflow-hidden bg-navy pb-16 pt-[116px] text-white md:pb-20 md:pt-[136px] lg:-mt-[88px] lg:pb-24 lg:pt-[160px]"
     >
-      <div className="container-site relative grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-14">
-        <div className="flex flex-col gap-7 md:gap-8 lg:pb-24">
+      {/* Backdrop: soft glows */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -left-40 -top-40 size-[560px] rounded-full bg-amber/[0.10] blur-[120px]" />
+        <div className="absolute -right-32 bottom-0 size-[520px] rounded-full bg-[#2F6BD8]/20 blur-[120px]" />
+      </div>
+
+      <div className="container-site grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
+        <div className="flex flex-col gap-7 lg:col-span-7">
           <p
-            className="eyebrow text-white motion-safe:animate-fade-up"
+            className="inline-flex w-fit items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-semibold tracking-[0.08em] text-mist backdrop-blur motion-safe:animate-fade-up"
             style={delay(100)}
           >
-            {profile.location} · {profile.title}
+            <span className="relative flex size-2" aria-hidden="true">
+              <span className="absolute inline-flex size-full rounded-full bg-amber opacity-60 motion-safe:animate-ping" />
+              <span className="relative inline-flex size-2 rounded-full bg-amber" />
+            </span>
+            {profile.title} · {profile.location}
           </p>
 
           <h1
             id="hero-title"
-            className="display text-[clamp(1.85rem,0.6rem+6.4vw,4.75rem)] lg:text-[clamp(2.75rem,0.4rem+3.6vw,4.25rem)] motion-safe:animate-fade-up"
+            className="font-display text-[clamp(2.4rem,1.2rem+4.6vw,4.4rem)] font-extrabold leading-[1.04] tracking-[-0.035em] motion-safe:animate-fade-up"
             style={delay(250)}
           >
             Transforming African businesses{" "}
-            <span className="text-amber">through technology.</span>
+            <span className="bg-gradient-to-r from-amber to-[#FFD27A] bg-clip-text text-transparent">
+              through technology.
+            </span>
           </h1>
 
-          <div
-            className="flex max-w-[600px] flex-col gap-5 motion-safe:animate-fade-up"
+          <p
+            className="max-w-[580px] text-[17px] leading-[1.7] text-mist md:text-lg motion-safe:animate-fade-up"
             style={delay(400)}
           >
-            <p className="text-[17px] leading-[1.65] text-mist md:text-xl">
-              I&apos;m Alex Kemboi, a senior software developer who builds the
-              systems African banks and businesses run on. In 7+ years I&apos;ve{" "}
-              <strong className="font-semibold text-white">
-                shipped lending platforms for 4 banks across 3 countries
-              </strong>
-              ,{" "}
-              <strong className="font-semibold text-white">
-                built apps for 20 tea factories and 2 hospitals
-              </strong>{" "}
-              and{" "}
-              <strong className="font-semibold text-white">
-                launched 8 live platforms
-              </strong>
-              . Today I lead 15 engineers.
-            </p>
-            <p className="border-l-2 border-amber pl-4 text-[15px] leading-relaxed text-white md:text-[17px]">
-              I bring rare depth across both sides: 4 core banking systems
-              (T24, FLEXCUBE, Intellect, Profits) and modern full stack. I turn
-              complex business requirements into secure, production-ready
-              software.
-            </p>
-          </div>
+            I&apos;m <strong className="font-semibold text-white">Alex Kemboi</strong>.
+            For 7+ years I&apos;ve built the lending, payments and operations
+            systems African banks and businesses run on, turning complex
+            requirements into secure, production-ready software.
+          </p>
 
           <div
             className="flex flex-wrap gap-3.5 motion-safe:animate-fade-up"
-            style={delay(550)}
+            style={delay(500)}
           >
             <ButtonLink href="/#portfolio">
               View my work
@@ -76,54 +77,75 @@ export default function Home() {
             </ButtonLink>
           </div>
 
-          <ul
-            className="flex flex-col gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-steel motion-safe:animate-fade-up sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-2.5"
-            style={delay(700)}
+          <dl
+            className="mt-2 grid max-w-[620px] grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-4 motion-safe:animate-fade-up"
+            style={delay(650)}
           >
-            {current && (
-              <li className="flex items-center gap-2.5">
-                <span className="size-1.5 rounded-full bg-amber" aria-hidden="true" />
-                {current.role} · {current.company}
-              </li>
-            )}
-            <li className="flex items-center gap-2.5">
-              <span className="size-1.5 rounded-full bg-amber" aria-hidden="true" />
-              Previously · Fintech Group, KWFT Bank
-            </li>
-            <li className="flex items-center gap-2.5">
-              <span className="size-1.5 rounded-full bg-amber" aria-hidden="true" />
-              MSc Software Eng · JKUAT
-            </li>
-          </ul>
+            {heroStats.map((stat) => (
+              <div key={stat.label} className="flex flex-col-reverse gap-1 bg-navy/90 px-5 py-4">
+                <dt className="text-xs leading-snug text-steel">{stat.label}</dt>
+                <dd className="font-display text-3xl font-extrabold tracking-[-0.03em] text-white">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <p
+            className="text-sm text-steel motion-safe:animate-fade-up"
+            style={delay(750)}
+          >
+            Previously at <span className="text-mist">Fintech Group</span> and{" "}
+            <span className="text-mist">KWFT Bank</span> · MSc Software
+            Engineering, <span className="text-mist">JKUAT</span>
+          </p>
         </div>
 
         <div
-          className="relative order-first mx-auto w-full max-w-[520px] motion-safe:animate-fade-up lg:mx-0 lg:max-w-none lg:justify-self-start"
+          className="relative mx-auto w-full max-w-[440px] motion-safe:animate-fade-up lg:col-span-5 lg:max-w-none"
           style={delay(400)}
         >
           <div
             aria-hidden="true"
-            className="absolute -left-3 top-3 size-full rounded-t-[18px] border-[3px] border-b-0 border-amber lg:-left-6 lg:top-6"
+            className="absolute -inset-4 -z-10 rounded-[36px] bg-gradient-to-br from-amber/40 via-amber/5 to-transparent blur-2xl"
           />
-          <figure className="relative isolate flex aspect-[4/5] items-end overflow-hidden rounded-t-[18px] bg-cream">
+          <figure className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-cream ring-1 ring-white/15">
             <Image
               src={portrait}
               alt="Alex Kemboi seated in a charcoal blazer and light blue shirt, hands clasped"
               fill
               priority
               placeholder="blur"
-              sizes="(min-width: 1024px) 720px, (min-width: 560px) 520px, 100vw"
-              className="-z-10 object-cover object-[50%_10%]"
+              sizes="(min-width: 1024px) 520px, (min-width: 480px) 440px, 100vw"
+              className="object-cover object-[50%_15%]"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(10_26_48/0.75)_0%,rgb(10_26_48/0)_40%)]"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(10_26_48/0.85)_0%,rgb(10_26_48/0)_45%)]"
             />
-            <figcaption className="m-4 inline-flex items-center gap-2 rounded border border-white/20 bg-ink/50 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-[6px] md:m-5">
-              <span className="size-1.5 rounded-full bg-amber" aria-hidden="true" />
-              {profile.name} · Nairobi
-            </figcaption>
+            {current && (
+              <figcaption className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-2xl border border-white/15 bg-ink/60 px-4 py-3 backdrop-blur-md md:inset-x-5 md:bottom-5">
+                <span className="relative flex size-2.5 shrink-0" aria-hidden="true">
+                  <span className="absolute inline-flex size-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
+                  <span className="relative inline-flex size-2.5 rounded-full bg-emerald-400" />
+                </span>
+                <span className="text-sm leading-snug">
+                  <span className="block font-semibold text-white">{current.role}</span>
+                  <span className="block text-mist">{current.company}, Nairobi</span>
+                </span>
+              </figcaption>
+            )}
           </figure>
+
+          <div className="absolute -left-4 top-8 hidden max-w-[230px] items-start gap-3 rounded-2xl border border-white/15 bg-navy-raised/80 p-4 shadow-2xl shadow-ink/40 backdrop-blur-md sm:flex lg:-left-10">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-amber text-ink">
+              <Landmark className="size-[18px]" aria-hidden="true" />
+            </span>
+            <span className="text-sm leading-snug">
+              <span className="block font-semibold text-white">4 core banking systems</span>
+              <span className="block text-xs text-mist">T24 · FLEXCUBE · Intellect · Profits</span>
+            </span>
+          </div>
         </div>
       </div>
     </section>

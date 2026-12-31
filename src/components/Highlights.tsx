@@ -6,18 +6,30 @@ export default function Highlights() {
 
   return (
     <>
-      <div className="group relative overflow-hidden bg-amber py-4 text-ink md:py-[18px]">
-        <p className="sr-only">Core stack: {stack.join(", ")}.</p>
+      <div className="group relative overflow-hidden border-y border-line bg-cream py-5 text-ink md:py-6">
+        <p className="sr-only">Core stack: {stack.map((s) => s.name).join(", ")}.</p>
         <div
           aria-hidden="true"
-          className="flex w-max whitespace-nowrap font-display text-[13px] font-extrabold uppercase tracking-[0.16em] motion-safe:animate-ticker group-hover:[animation-play-state:paused] md:text-[15px]"
+          className="[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
         >
-          {items.map((item, i) => (
-            <span key={`${item}-${i}`} className="flex items-center">
-              <span className="px-6 md:px-8">{item}</span>
-              <span className="text-navy/40">◆</span>
-            </span>
-          ))}
+          <ul className="flex w-max motion-safe:animate-ticker group-hover:[animation-play-state:paused]">
+            {items.map((item, i) => (
+              <li
+                key={`${item.name}-${i}`}
+                className="mr-3 flex items-center gap-2.5 whitespace-nowrap md:mr-4 rounded-full border border-line bg-white py-2 pl-2.5 pr-4 text-sm font-semibold tracking-[-0.01em] shadow-[0_1px_2px_rgba(10,26,48,0.06)] transition-colors hover:border-amber md:text-[15px]"
+              >
+                {item.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={`/logos/stack/${item.logo}.svg`} alt="" width={22} height={22} className="h-[22px] w-[22px] object-contain" />
+                ) : (
+                  <span className="grid h-[22px] w-[22px] place-items-center rounded-full bg-navy text-[10px] font-bold text-white">
+                    {item.name.charAt(0)}
+                  </span>
+                )}
+                {item.name}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 

@@ -1,26 +1,8 @@
-import {
-  BrainCircuit,
-  ChartNoAxesCombined,
-  CloudCog,
-  MonitorSmartphone,
-  ServerCog,
-  Workflow,
-  type LucideIcon,
-} from "lucide-react";
-
-import { capabilities } from "@/lib/content";
+import { capabilities, toolLogos } from "@/lib/content";
 import SectionHeading from "./ui/SectionHeading";
 import Reveal from "./ui/Reveal";
 import Integrations from "./Integrations";
-
-const icons: Record<string, LucideIcon> = {
-  "Frontend Development": MonitorSmartphone,
-  "Backend Engineering": ServerCog,
-  "Data Analysis & Visualisation": ChartNoAxesCombined,
-  "Systems Integration": Workflow,
-  "Cloud & DevOps": CloudCog,
-  "AI Product Development": BrainCircuit,
-};
+import SkillArt from "./ui/SkillArt";
 
 /*
  * Bento layout on a 6-column grid:
@@ -60,7 +42,6 @@ export default function Skills() {
 
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:gap-5">
           {capabilities.map((cap, i) => {
-            const Icon = icons[cap.title] ?? Workflow;
             const wide = i === 0;
             const last = i === capabilities.length - 1;
 
@@ -79,12 +60,10 @@ export default function Skills() {
               >
                 <div className={`relative flex flex-col ${last ? "lg:flex-1" : "flex-1"}`}>
                   <div className="flex items-center justify-between gap-4">
-                    <span
-                      aria-hidden="true"
-                      className="flex size-12 items-center justify-center rounded-2xl bg-amber/10 text-amber ring-1 ring-amber/25 transition-colors duration-300 group-hover:bg-amber group-hover:text-ink"
-                    >
-                      <Icon className="size-6" strokeWidth={1.75} />
-                    </span>
+                    <SkillArt
+                      title={cap.title}
+                      className="size-16 shrink-0 drop-shadow-[0_10px_20px_rgb(0_0_0/0.35)] transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:rotate-[-4deg] motion-safe:group-hover:scale-105"
+                    />
                     <span
                       className={`rounded-full border border-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-steel ${
                         last ? "lg:hidden" : ""
@@ -119,8 +98,22 @@ export default function Skills() {
                   {cap.tools.map((tool) => (
                     <li
                       key={tool}
-                      className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-white/90 transition-colors duration-200 group-hover:border-white/25"
+                      className={`flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] py-1.5 pr-3 text-xs font-semibold text-white/90 transition-colors duration-200 group-hover:border-white/25 ${
+                        toolLogos[tool] ? "pl-1.5" : "pl-3"
+                      }`}
                     >
+                      {toolLogos[tool] && (
+                        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-white">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={`/logos/stack/${toolLogos[tool]}.svg`}
+                            alt=""
+                            width={14}
+                            height={14}
+                            className="size-3.5 object-contain"
+                          />
+                        </span>
+                      )}
                       {tool}
                     </li>
                   ))}

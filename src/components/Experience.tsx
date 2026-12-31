@@ -90,16 +90,27 @@ export default function Experience() {
                 />
 
                 <header className="flex flex-wrap items-start gap-4">
-                  <span
-                    aria-hidden="true"
-                    className={`flex size-12 shrink-0 items-center justify-center rounded-xl font-display text-sm font-black tracking-tight transition-colors duration-300 ${
-                      job.current
-                        ? "bg-amber text-ink"
-                        : "bg-navy/5 text-navy group-hover:bg-navy group-hover:text-white"
-                    }`}
-                  >
-                    {monogram(job.company)}
-                  </span>
+                  {job.logo ? (
+                    <span
+                      className={`flex h-14 w-24 shrink-0 items-center justify-center rounded-xl border p-2 ${
+                        job.logoOnDark ? "border-navy bg-navy" : "border-navy/10 bg-white"
+                      }`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={job.logo} alt={`${job.company} logo`} className="max-h-full w-auto max-w-full object-contain" />
+                    </span>
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className={`flex size-12 shrink-0 items-center justify-center rounded-xl font-display text-sm font-black tracking-tight transition-colors duration-300 ${
+                        job.current
+                          ? "bg-amber text-ink"
+                          : "bg-navy/5 text-navy group-hover:bg-navy group-hover:text-white"
+                      }`}
+                    >
+                      {monogram(job.company)}
+                    </span>
+                  )}
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">

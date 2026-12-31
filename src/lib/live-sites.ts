@@ -1,5 +1,5 @@
 /*
- * Live metadata for the IKONEX client platforms shown in the Work section.
+ * Live metadata for the client platforms shown in the Work section.
  * Titles and descriptions are read from each site's own HTML and refreshed
  * on a timer (ISR), so cards follow the sites as they change. Anything that
  * fails or looks like an error page falls back to the static copy in content.ts.

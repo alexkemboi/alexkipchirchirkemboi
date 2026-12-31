@@ -10,7 +10,7 @@ export default function Education() {
       <div className="container-site">
         <SectionHeading
           id="education-title"
-          number="06"
+          number="05"
           label="Education"
           title={<>Learning, on record.</>}
           intro="Formal training in software engineering, kept current with focused certification."
@@ -24,9 +24,17 @@ export default function Education() {
               delay={i * 0.08}
               className="flex flex-col rounded-[18px] border border-navy/10 bg-white p-7 md:p-9"
             >
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-text">
-                {item.period}
-              </p>
+              <div className="flex items-start justify-between gap-4">
+                <p className="pt-1 text-xs font-bold uppercase tracking-[0.14em] text-slate-text">
+                  {item.period}
+                </p>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.logo}
+                  alt={`${item.institution} logo`}
+                  className="h-16 w-auto max-w-[120px] shrink-0 object-contain"
+                />
+              </div>
               <h3 className="mt-4 font-display text-xl font-extrabold uppercase leading-tight text-navy md:text-[22px]">
                 {item.title}
               </h3>

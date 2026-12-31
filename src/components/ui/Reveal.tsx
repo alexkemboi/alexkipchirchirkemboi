@@ -7,6 +7,7 @@ type RevealProps = {
   children: ReactNode;
   delay?: number;
   className?: string;
+  id?: string;
   as?: "div" | "li" | "article";
 };
 
@@ -19,6 +20,7 @@ export default function Reveal({
   children,
   delay = 0,
   className,
+  id,
   as = "div",
 }: RevealProps) {
   const reduce = useReducedMotion();
@@ -26,6 +28,7 @@ export default function Reveal({
 
   return (
     <Component
+      id={id}
       className={className}
       initial={{ opacity: 0, y: reduce ? 0 : 28 }}
       whileInView={{ opacity: 1, y: 0 }}

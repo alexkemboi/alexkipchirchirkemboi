@@ -6,7 +6,6 @@ import { navItems, profile, socials } from "@/lib/content";
 const pages = [
   { name: "About", href: "/about" },
   { name: "Skills", href: "/skills" },
-  { name: "Solutions", href: "/solutions" },
   { name: "Portfolio", href: "/portfolio" },
   { name: "Writing", href: "/articles" },
   { name: "Contact", href: "/contact" },

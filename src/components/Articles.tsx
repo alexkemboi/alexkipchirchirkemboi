@@ -62,11 +62,13 @@ export default function Articles({ preview = false }: { preview?: boolean }) {
                       href={`/articles#${anchor(article.title)}`}
                       className="group flex items-center gap-4 py-3.5 transition-colors hover:text-amber"
                     >
-                      <span className="w-24 shrink-0 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-text">
-                        {article.category}
-                      </span>
-                      <span className="min-w-0 flex-1 font-semibold leading-snug text-navy group-hover:text-navy/70">
-                        {article.title}
+                      <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
+                        <span className="shrink-0 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-text sm:w-32">
+                          {article.category}
+                        </span>
+                        <span className="min-w-0 font-semibold leading-snug text-navy group-hover:text-navy/70">
+                          {article.title}
+                        </span>
                       </span>
                       <ArrowRight
                         className="size-4 shrink-0 text-navy/40 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-amber"

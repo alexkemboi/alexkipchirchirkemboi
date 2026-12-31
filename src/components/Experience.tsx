@@ -112,7 +112,7 @@ export default function Experience() {
                     </span>
                   )}
 
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 basis-full sm:basis-0 sm:flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="rounded-full bg-navy/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-navy">
                         {job.period}
@@ -131,7 +131,7 @@ export default function Experience() {
                     </p>
                   </div>
 
-                  <div className="w-full border-t border-line pt-4 sm:w-auto sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0 sm:text-right">
+                  <div className="w-full border-t border-line pt-4 xl:w-auto xl:border-l xl:border-t-0 xl:pl-6 xl:pt-0 xl:text-right">
                     <p
                       className={`font-display text-3xl font-black leading-none tracking-[-0.03em] md:text-4xl ${
                         job.current ? "text-amber" : "text-navy"

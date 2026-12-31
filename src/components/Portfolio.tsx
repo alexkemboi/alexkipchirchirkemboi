@@ -93,7 +93,7 @@ export default async function Portfolio() {
               return (
                 <article
                   key={project.url}
-                  className="group grid h-full overflow-hidden rounded-[18px] border border-line bg-white lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]"
+                  className="group grid h-full grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[18px] border border-line bg-white lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-cream lg:aspect-auto lg:min-h-[440px] lg:border-b-0 lg:border-r">
                     <LivePreview
@@ -103,11 +103,11 @@ export default async function Portfolio() {
                       sizes="(min-width: 1024px) 760px, 100vw"
                     />
                   </div>
-                  <div className="flex flex-col gap-4 p-7 md:p-10">
+                  <div className="flex flex-col gap-4 p-5 sm:p-7 md:p-10">
                     <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-text">
                       {project.category}
                     </p>
-                    <h4 className="display text-3xl text-navy md:text-4xl">{title}</h4>
+                    <h4 className="display break-words text-[26px] text-navy sm:text-3xl md:text-4xl">{title}</h4>
                     {project.client && project.client.toLowerCase() !== title.toLowerCase() && (
                       <p className="text-sm font-semibold text-navy/80">Live for {project.client}</p>
                     )}
@@ -161,10 +161,10 @@ function CaseRow({
   platforms?: { name: string; logo?: string; wordmark?: boolean }[];
 }) {
   return (
-    <article className="on-dark grid h-full gap-10 rounded-[18px] bg-navy p-7 text-white md:p-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16 lg:p-14">
+    <article className="on-dark grid h-full grid-cols-[minmax(0,1fr)] gap-10 rounded-[18px] bg-navy p-5 text-white sm:p-7 md:p-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16 lg:p-14">
       <div className="flex flex-col gap-5">
         <p className="eyebrow text-white">{eyebrow}</p>
-        <h3 className="display text-3xl md:text-[44px]">{title}</h3>
+        <h3 className="display break-words text-[26px] sm:text-3xl md:text-[44px]">{title}</h3>
         <p className="text-[17px] leading-relaxed text-mist">{description}</p>
         <ul className="mt-2 flex flex-wrap gap-2" aria-label={chipsLabel}>
           {chips.map((chip, i) => (
@@ -183,20 +183,20 @@ function CaseRow({
           {clients.map((c) => (
             <li
               key={c.name}
-              className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-3 pr-5 transition-colors hover:border-white/25"
+              className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-2.5 pr-3 transition-colors hover:border-white/25 sm:gap-4 sm:p-3 sm:pr-5"
             >
               {c.logo ? (
                 <span
-                  className="grid h-14 w-28 shrink-0 place-items-center rounded-xl bg-white px-3 md:w-32"
+                  className="grid h-12 w-20 shrink-0 place-items-center rounded-xl bg-white px-2 sm:h-14 sm:w-28 sm:px-3 md:w-32"
                   style={c.tile ? { backgroundColor: c.tile } : undefined}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.logo} alt="" className="max-h-9 w-auto max-w-full object-contain" />
+                  <img src={c.logo} alt="" className="max-h-8 w-auto max-w-full object-contain sm:max-h-9" />
                 </span>
               ) : (
                 <span
                   aria-hidden="true"
-                  className="grid size-14 shrink-0 place-items-center rounded-xl bg-navy-raised font-display text-lg font-extrabold text-amber"
+                  className="grid size-12 shrink-0 place-items-center rounded-xl bg-navy-raised font-display text-base font-extrabold text-amber sm:size-14 sm:text-lg"
                 >
                   {c.name
                     .split(" ")
@@ -205,14 +205,17 @@ function CaseRow({
                     .slice(0, 2)}
                 </span>
               )}
-              <span className="min-w-0 flex-1 font-display text-base font-bold leading-tight md:text-lg">
-                {c.name}
-              </span>
-              {c.meta && (
-                <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.12em] text-steel">
-                  {c.meta}
+              {/* Country sits under the name on phones, at the far right from sm up */}
+              <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <span className="font-display text-sm font-bold leading-tight sm:text-base md:text-lg">
+                  {c.name}
                 </span>
-              )}
+                {c.meta && (
+                  <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.12em] text-steel sm:text-xs">
+                    {c.meta}
+                  </span>
+                )}
+              </span>
             </li>
           ))}
         </ul>

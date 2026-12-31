@@ -66,7 +66,7 @@ export default function CaseSlider({ children, labels, label }: CaseSliderProps)
             key={i}
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${slides.length}: ${labels[i] ?? ""}`}
-            className="w-full shrink-0 snap-start"
+            className="relative w-full shrink-0 snap-start"
           >
             {slide}
           </li>
